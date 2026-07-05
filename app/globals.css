@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design tokens — Vintage Paper theme (21st.dev / tweakcn), light mode.
+     Stored as oklch channels so Tailwind opacity modifiers (bg-x/50) work. */
+  --color-background: 0.9582 0.0152 90.2357;
+  --color-foreground: 0.376 0.0225 64.3434;
+  --color-card: 0.9914 0.0098 87.4695;
+  --color-primary: 0.376 0.0225 64.3434;
+  --color-on-primary: 1 0 0;
+  /* secondary = muted text role (readable brown-grey) */
+  --color-secondary: 0.5391 0.0387 71.1655;
+  --color-accent: 0.618 0.0778 65.5444;
+  /* darker accent for filled buttons — keeps white text >= 4.5:1 */
+  --color-accent-deep: 0.46 0.0778 65.5444;
+  --color-muted: 0.9239 0.019 83.0636;
+  --color-border: 0.8606 0.0321 84.5881;
+  --color-destructive: 0.5471 0.1438 32.9149;
+  --color-ring: 0.618 0.0778 65.5444;
+  --radius: 0.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: oklch(var(--color-background));
+  color: oklch(var(--color-foreground));
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: oklch(var(--color-accent));
+  color: #ffffff;
+}
+
+*:focus-visible {
+  outline: 2px solid oklch(var(--color-ring));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
